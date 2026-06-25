@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Visitor Dashboard</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>IP Address</th>
+          <th>Country</th>
+          <th>City</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="visitors"></tbody>
+    </table>
+
+    <script>
+      fetch("/visitors")
+        .then((res) => res.json())
+        .then((data) => {
+          const table = document.getElementById("visitors");
+          data.reverse().forEach((v) => {
+            table.innerHTML += `
+              <tr>
+                <td>${v.ip}</td>
+                <td>${v.country}</td>
+                <td>${v.city}</td>
+                <td>${v.time}</td>
+              </tr>
+            `;
+          });
+        });
+    </script>
+  </body>
+</html>
